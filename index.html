@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Maths Mock Test - Part 5</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff3e0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #e65100, #ff9800); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #ffe0b2; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ffcc80; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #e65100; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fff3e0; border-color: #e65100; }
+        #submit-btn { width: 100%; padding: 15px; background: #e65100; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #e65100; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #fff3e0; border-radius: 5px; font-size: 0.95rem; color: #bf360c; border: 1px dashed #e65100; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #e65100; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Maths Paper-2: Part 5</h1>
+        <p>Algebra-2: Polynomials & Quadratic Equations (బహుపదులు & వర్గ సమీకరణాలు)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #e65100; font-size: 1.2rem;">Time Left: 45:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Your Result / మీ ఫలితం</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The degree of the polynomial 5x^3 - 4x^2 + x - 8 is: | 5x^3 - 4x^2 + x - 8 బహుపది యొక్క గరిష్ట ఘాతాంకం (Degree) ఎంత?", options: ["2", "3", "1", "0"], correct: 1, exp: "Highest power of variable x is 3. | వివరణ: చలరాశి x యొక్క గరిష్ట ఘాతాంకం 3." },
+        { q: "2. If p(x) = x^2 - 5x + 6, find p(2): | p(x) = x^2 - 5x + 6 అయితే p(2) విలువ ఎంత?", options: ["0", "2", "6", "4"], correct: 0, exp: "p(2) = 2^2 - 5(2) + 6 = 4 - 10 + 6 = 0. | వివరణ: x స్థానంలో 2 ని ప్రతిక్షేపిస్తే 0 వస్తుంది." },
+        { q: "3. Which of the following is a quadratic polynomial? | క్రింది వాటిలో వర్గ బహుపది ఏది?", options: ["2x + 3", "x^2 + 5x + 4", "x^3 - 1", "5"], correct: 1, exp: "Polynomial with degree 2 is called quadratic. | వివరణ: గరిష్ట ఘాతాంకం 2 ఉన్న బహుపదిని వర్గ బహుపది అంటారు." },
+        { q: "4. The zeroes of x^2 - 9 are: | x^2 - 9 బహుపది యొక్క శూన్యాలు ఏవి?", options: ["3, 3", "3, -3", "9, -9", "0, 9"], correct: 1, exp: "x^2 - 9 = 0 => x^2 = 9 => x = +3, -3. | వివరణ: x^2 = 9 కావున x విలువలు 3 మరియు -3." },
+        { q: "5. Find the sum of roots of x^2 - 7x + 10 = 0: | x^2 - 7x + 10 = 0 సమీకరణ మూలాల మొత్తం ఎంత?", options: ["7", "-7", "10", "5"], correct: 0, exp: "Sum of roots = -b/a = -(-7)/1 = 7. | వివరణ: మూలాల మొత్తం సూత్రం -b/a ప్రకారం 7." },
+        { q: "6. Find the product of roots of 2x^2 - 5x + 8 = 0: | 2x^2 - 5x + 8 = 0 సమీకరణ మూలాల లబ్దం ఎంత?", options: ["4", "8", "2.5", "-4"], correct: 0, exp: "Product of roots = c/a = 8/2 = 4. | వివరణ: మూలాల లబ్దం సూత్రం c/a ప్రకారం 8/2 = 4." },
+        { q: "7. Discriminant (D) of x^2 + 4x + 4 = 0 is: | x^2 + 4x + 4 = 0 సమీకరణం యొక్క విచక్షణి (Discriminant) ఎంత?", options: ["16", "8", "0", "4"], correct: 2, exp: "D = b^2 - 4ac = 4^2 - 4(1)(4) = 16 - 16 = 0. | వివరణ: b^2 - 4ac సూత్రం ప్రకారం 0 వస్తుంది." },
+        { q: "8. If discriminant is zero, the roots are: | విచక్షణి సున్నా అయితే, మూలాలు ఎలా ఉంటాయి?", options: ["Real and Distinct | వాస్తవం మరియు వేర్వేరు", "Real and Equal | వాస్తవం మరియు సమానం", "Imaginary | కల్పితం", "Zero | సున్నా"], correct: 1, exp: "When D=0, roots are real and equal. | వివరణ: D=0 అయినప్పుడు మూలాలు వాస్తవాలు మరియు సమానాలు." },
+        { q: "9. Value of (a+b)(a-b) is: | (a+b)(a-b) విలువ ఎంత?", options: ["a^2 + b^2", "a^2 - b^2", "2a - 2b", "a^2 - 2ab + b^2"], correct: 1, exp: "Standard identity: a^2 - b^2. | వివరణ: ఇది ఒక ప్రామాణిక బీజగణిత సర్వసమీకరణం." },
+        { q: "10. Factorize x^2 + 5x + 6: | x^2 + 5x + 6 ను కారణాంకాలుగా విభజించండి:", options: ["(x+1)(x+6)", "(x+2)(x+3)", "(x-2)(x-3)", "(x+5)(x+1)"], correct: 1, exp: "x^2 + 2x + 3x + 6 = x(x+2) + 3(x+2) = (x+2)(x+3). | వివరణ: మధ్య పదాన్ని విడదీయగా (x+2)(x+3) వస్తుంది." },
+        { q: "11. If one root of x^2 - kx + 6 = 0 is 2, find k: | x^2 - kx + 6 = 0 సమీకరణం యొక్క ఒక మూలం 2 అయితే, k విలువ ఎంత?", options: ["5", "2", "3", "6"], correct: 0, exp: "Substitute x=2: 2^2 - k(2) + 6 = 0 => 4 - 2k + 6 = 0 => 2k = 10 => k = 5. | వివరణ: x=2 ప్రతిక్షేపిస్తే k=5 వస్తుంది." },
+        { q: "12. A cubic polynomial can have at most how many zeroes? | ఒక ఘన బహుపదికి గరిష్టంగా ఎన్ని శూన్యాలు ఉంటాయి?", options: ["1", "2", "3", "Infinite"], correct: 2, exp: "Number of zeroes equals the degree of the polynomial. | వివరణ: బహుపది ఘాతాంకం 3 కావున 3 శూన్యాలు ఉంటాయి." },
+        { q: "13. Expand (x + 2)^2: | (x + 2)^2 ను విస్తరించండి:", options: ["x^2 + 4", "x^2 + 2x + 4", "x^2 + 4x + 4", "2x + 4"], correct: 2, exp: "(a+b)^2 = a^2 + 2ab + b^2 = x^2 + 4x + 4. | వివరణ: సూత్రం ప్రకారం x^2 + 4x + 4 వస్తుంది." },
+        { q: "14. A polynomial with degree 1 is called: | ఘాతాంకం 1 గా ఉన్న బహుపదిని ఏమంటారు?", options: ["Linear | రేఖీయ", "Quadratic | వర్గ", "Cubic | ఘన", "Constant"], correct: 0, exp: "Degree 1 means Linear polynomial. | వివరణ: ఘాతాంకం 1 ఉంటే అది రేఖీయ బహుపది." },
+        { q: "15. Find the nature of roots for x^2 + x + 1 = 0: | x^2 + x + 1 = 0 సమీకరణ మూలాల స్వభావం ఏమిటి?", options: ["Real", "Equal", "Not Real / Imaginary | వాస్తవం కాదు", "None"], correct: 2, exp: "D = 1^2 - 4(1)(1) = -3. Since D < 0, roots are not real. | వివరణ: విచక్షణి -3 (ఋణ సంఖ్య) కావున మూలాలు వాస్తవాలు కావు." },
+        { q: "16. Coefficient of x in (x+3)(x+4) is: | (x+3)(x+4) లబ్దంలో x యొక్క గుణకం ఎంత?", options: ["12", "7", "1", "34"], correct: 1, exp: "x^2 + 4x + 3x + 12 = x^2 + 7x + 12. So coefficient is 7. | వివరణ: గుణించగా వచ్చే 7x లో 7 గుణకం." },
+        { q: "17. If sum of roots is 5 and product is 6, the equation is: | మూలాల మొత్తం 5, లబ్దం 6 అయితే ఆ సమీకరణం ఏది?", options: ["x^2 + 5x + 6 = 0", "x^2 - 5x + 6 = 0", "x^2 - 6x + 5 = 0", "x^2 + 6x + 5 = 0"], correct: 1, exp: "Formula: x^2 - (sum)x + product = 0. | వివరణ: సూత్రం ప్రకారం x^2 - 5x + 6 = 0." },
+        { q: "18. Degree of a non-zero constant polynomial is: | శూన్యేతర స్థిర బహుపది యొక్క ఘాతాంకం ఎంత?", options: ["1", "0", "Not defined", "Infinite"], correct: 1, exp: "Example: 5 = 5x^0. So degree is 0. | వివరణ: స్థిర సంఖ్య పక్కన చలరాశి ఘాతం 0 గా ఉంటుంది." },
+        { q: "19. If x + 1 is a factor of x^2 + k, then k is: | x^2 + k కు x + 1 ఒక కారణాంకం అయితే, k విలువ ఎంత?", options: ["1", "-1", "0", "2"], correct: 1, exp: "Substitute x = -1: (-1)^2 + k = 0 => 1 + k = 0 => k = -1. | వివరణ: x = -1 ప్రతిక్షేపిస్తే k = -1 వస్తుంది." },
+        { q: "20. The quadratic formula is: | వర్గ సమీకరణాన్ని సాధించే సూత్రం ఏది?", options: ["-b +/- sqrt(b^2-4ac) / 2a", "b +/- sqrt(b^2-4ac) / 2a", "-b +/- sqrt(b^2+4ac) / 2a", "None"], correct: 0, exp: "This is the Sridharacharya formula for quadratic equations. | వివరణ: ఇది వర్గ సమీకరణ మూలాలను కనుగొనే ప్రామాణిక సూత్రం." },
+        { q: "21. Zeroes of p(x) = 2x + 5 is: | p(x) = 2x + 5 బహుపది శూన్యం ఎంత?", options: ["5/2", "-5/2", "2/5", "-2/5"], correct: 1, exp: "2x + 5 = 0 => 2x = -5 => x = -5/2. | వివరణ: 2x = -5 కావున x = -5/2." },
+        { q: "22. The product of (x+a)(x+b) is: | (x+a)(x+b) లబ్దం ఏమిటి?", options: ["x^2 + ab", "x^2 + (a+b)x + ab", "x^2 + ax + b", "x^2 + a + b"], correct: 1, exp: "Standard algebraic identity. | వివరణ: ఇది ఒక ప్రామాణిక సర్వసమీకరణం." },
+        { q: "23. If the roots of ax^2 + bx + c = 0 are reciprocal to each other, then: | ax^2 + bx + c = 0 మూలాలు పరస్పరం వ్యుత్క్రమాలైతే:", options: ["a = b", "a = c", "b = c", "a + b + c = 0"], correct: 1, exp: "Product of roots c/a = 1 => c = a. | వివరణ: మూలాల లబ్దం 1 కావాలి, కాబట్టి c = a." },
+        { q: "24. Expand (a - b)^2: | (a - b)^2 ను విస్తరించండి:", options: ["a^2 - b^2", "a^2 + b^2 - 2ab", "a^2 + b^2 + 2ab", "a^2 - b^2 - 2ab"], correct: 1, exp: "Standard identity. | వివరణ: సూత్రం ప్రకారం a^2 + b^2 - 2ab." },
+        { q: "25. A polynomial of degree 2 is called: | ఘాతాంకం 2 గా గల బహుపదిని ఏమంటారు?", options: ["Linear", "Quadratic | వర్గ", "Cubic", "Biquadratic"], correct: 1, exp: "Degree 2 means Quadratic. | వివరణ: గరిష్ట ఘాతాంకం 2 ఉంటే అది వర్గ బహుపది." },
+        { q: "26. Zeroes of x^2 - 5x + 6 are: | x^2 - 5x + 6 బహుపది శూన్యాలు ఏవి?", options: ["2, 3", "-2, -3", "1, 6", "-1, -6"], correct: 0, exp: "(x-2)(x-3) = 0 => x = 2, 3. | వివరణ: కారణాంకాలు (x-2), (x-3) కావున శూన్యాలు 2, 3." },
+        { q: "27. Every identity is an equation, but every equation is not an identity. | ప్రతి సర్వసమీకరణం ఒక సమీకరణమే, కానీ ప్రతి సమీకరణం సర్వసమీకరణం కాదు.", options: ["True | నిజం", "False | అబద్ధం", "Both", "None"], correct: 0, exp: "Identity is true for all values, equation only for specific values. | వివరణ: సర్వసమీకరణం అన్ని విలువలకూ నిజమవుతుంది." },
+        { q: "28. What is the degree of a zero polynomial? | శూన్య బహుపది యొక్క ఘాతాంకం ఎంత?", options: ["0", "1", "Not defined | నిర్వచించలేము", "Infinite"], correct: 2, exp: "Degree of zero polynomial 0 is not defined. | వివరణ: శూన్య బహుపది ఘాతాంకాన్ని మనం నిర్వచించలేము." },
+        { q: "29. If x^2 - 4 = 0, then x is: | x^2 - 4 = 0 అయితే x విలువ:", options: ["2", "+/- 2", "4", "0"], correct: 1, exp: "x^2 = 4 => x = +2 or -2. | వివరణ: వర్గమూలం తీసుకుంటే +2 లేదా -2 వస్తుంది." },
+        { q: "30. The value of (101)^2 using identity: | సర్వసమీకరణం ఉపయోగించి (101)^2 విలువ ఎంత?", options: ["10101", "10201", "10001", "10202"], correct: 1, exp: "(100+1)^2 = 10000 + 200 + 1 = 10201. | వివరణ: (a+b)^2 సూత్రం ప్రకారం 10201." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Explanation / వివరణ:</strong><br>${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
